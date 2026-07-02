@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("Sample - Superstore.csv", encoding="latin1")
+
+# Top 10 Cities by Sales
+top_cities = (
+    df.groupby("City")["Sales"]
+      .sum()
+      .sort_values(ascending=False)
+      .head(10)
+)
+
+# Print results
+print("Top 10 Cities by Sales:\n")
+print(top_cities)
+
+# Create bar chart
+plt.figure(figsize=(12,6))
+
+top_cities.plot(kind="bar", color="darkorange")
+
+plt.title("Top 10 Cities by Sales")
+plt.xlabel("City")
+plt.ylabel("Total Sales")
+
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", linestyle="--", alpha=0.7)
+
+plt.tight_layout()
+plt.savefig("charts/top_10_cities.png", dpi=300)
+plt.show()
